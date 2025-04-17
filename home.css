@@ -1,0 +1,218 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Raleway", sans-serif;
+    font-style: normal;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+#container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 5vh auto;
+    height: 99.9vh;
+}
+
+/*barre navigation haut de page*/
+#header {
+    grid-row-start: 1;
+    grid-row-end: 2;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 40px;
+    padding-right: 40px;
+    background-color: #FEFEFE;
+}
+
+#cart-booking-links a {
+    padding: 13px;
+    color: black;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+h1 {
+    color: #479A85;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+
+
+/*contenu principal de la page*/
+#menu {
+    grid-row-start: 2;
+    grid-row-end: 3;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    height: 100%;
+    background-image: url('./images/background.jpg');
+    background-size: cover;
+}
+
+#contenu {
+    display: flex;
+    justify-content: space-evenly;
+    height: 75vh;
+    margin-left: 250px;
+    margin-right: 250px;
+}
+
+.text {
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    color: #FEFEFE;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 40px;
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 300;
+    margin-top: -20px;
+}
+
+/*boites de recherche et de résultat*/
+.result {
+    background-color: #FEFEFE;
+    height: 300px;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+
+/*boite de recherche*/
+input, button {
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+input {
+    background-color: #EFF1F1;
+    border: none;
+    padding: 5px;
+    width: 85%;
+    height: 25px;
+    color: #6C6F6E;
+    font-size: 12px;
+    font-family: "Raleway", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input:is(:autofill) {
+    background-color: #D9DBDB;
+    border: 2px #235FAB solid;
+}
+
+#date {
+    margin-top: 30px;
+    color: #6C6F6E;
+    padding-top: 10px;
+}
+
+#search {
+    margin-top: 80px;
+    width: 85%;
+    height: 35px;
+    padding-top: 10px;
+    border: none;
+    background-color: #479A85;
+    color: #FEFEFE;
+}
+
+
+
+/*boite de résultats - affichage par défaut*/
+#home-search {
+    text-align: center;
+    display: block;
+}
+
+#train {
+    height: 100px;
+}
+
+#home-search p {
+    border-top: 2px #479A85 solid;
+    padding-top: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6C6564;
+}
+
+
+
+/*boite de résultats - affichage pas de résultat*/
+#no-result {
+    text-align: center;
+    display: none;
+}
+
+#notfound {
+    height: 100px;
+}
+
+#no-result p {
+    border-top: 2px #479A85 solid;
+    padding-top: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6C6564;
+}
+
+
+
+/*boite de résultats - affichage des résultats trouvés*/
+#searched-results {
+    text-align: center;
+    display: none;
+    width: 90%;
+    margin-right:-10px;
+    height: 100%;
+    padding-top: 30px;
+}
+
+.found-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 35px;
+    color: #6C6564;
+    background-color: #F5EEEE;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+.book {
+    width: 17%;
+    height: 27px;
+    padding-top: 7px;
+    border: none;
+    background-color: #479A85;
+    color: #FEFEFE;
+    font-size: 11px;
+    border-radius: 5px;
+}

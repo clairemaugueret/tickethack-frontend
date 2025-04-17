@@ -1,0 +1,80 @@
+//COMMANDE FETCH PAGE CART
+window.addEventListener("load", function () {
+  document.querySelector("#totalPurchase").style.display = "none";
+  document.querySelector("#cart-found").style.display = "none";
+  document.querySelector("#no-cart").style.display = "block";
+
+  fetch("https://tickethack-backend-ebon.vercel.app/cart")
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.result) {
+        document.querySelector("#no-cart").style.display = "none";
+        document.querySelector("#cart-found").style.display = "block";
+        document.querySelector("#totalPurchase").style.display = "flex";
+
+        let total = 0;
+        for (let i = 0; i < data.myCart.length; i++) {
+          document.querySelector("#trips-list").innerHTML += `
+            <div class="booked-trips">
+                <p id="cities">${data.myCart[i].departure} > ${data.myCart[i].arrival}</p>
+                <p id="time">${data.hours[i]}</p>
+                <p id="price">${data.myCart[i].price}€</p>
+                <button class="delete" type="button" id="${data.myCart[i]._id}"><span>✖</span></button>
+            </div>`;
+          total += data.myCart[i].price;
+        }
+        document.querySelector("#total").textContent = total + "€";
+        deleteTrip();
+      }
+    })
+    .catch((error) => {
+      console.error("Erreur:", error);
+      document.querySelector("#totalPurchase").style.display = "none";
+      document.querySelector("#cart-found").style.display = "none";
+      document.querySelector("#no-cart").style.display = "block";
+      document.querySelector("#no-result > p").innerHTML = "An error occurred.";
+    });
+});
+
+//DELETE DES TRIPS POUR RETIRER DU CART
+function deleteTrip() {
+  for (let i = 0; i < document.querySelectorAll(".delete").length; i++) {
+    document
+      .querySelectorAll(".delete")
+      [i].addEventListener("click", function () {
+        const boutonId = this.id;
+        console.log(boutonId);
+        fetch(`https://tickethack-backend-ebon.vercel.app/cart/${boutonId}`, { method: "DELETE" })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.result) {
+              this.parentNode.remove();
+            }
+          });
+      });
+  }
+}
+
+//CLICK BOUTON RECHERCHE
+document.querySelector("#purchaseButton").addEventListener("click", function () {
+  const deleteBtns = document.querySelectorAll(".delete");
+
+  for (let i = 0; i < deleteBtns.length; i++) {
+    const boutonId = deleteBtns[i].id;
+
+    fetch(`https://tickethack-backend-ebon.vercel.app/bookings/${boutonId}`, { method: "POST" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.result) {
+          document.querySelectorAll(".delete")[i].parentNode.remove();
+        }
+      });
+  }
+
+  document.querySelector("#total").textContent = "";
+  document.querySelector("#totalPurchase").style.display = "none";
+  document.querySelector("#cart-found").style.display = "none";
+  document.querySelector("#no-cart").style.display = "block";
+
+  window.open('./bookings.html', '_self');
+});

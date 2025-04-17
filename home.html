@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickethack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+    <div id="container">
+        <div id="header">
+            <div id="site-title">
+                <a href="home.html"><h1>Tickethack</h1</a>
+            </div>
+            <div id="cart-booking-links">
+                <a href="cart.html">Cart</a>
+                <a href="bookings.html">Bookings</a>
+            </div>
+        </div>
+
+        <div id="menu">
+            <div class="text">
+                <h2>Explore the world effortlessly by train!</h2>
+                <h3>Compare, book and enjoy cheap prices for train tickets: your journey starts on Tickethack.</h3>
+            </div>
+
+            <div id="contenu">
+                <div class="result">
+                    <input id="departure" list="villes" type="text" name="Departure" placeholder="Departure">
+                    <input id="arrival" list="villes" type="text" name="Arrival" placeholder="Arrival">
+                    <datalist id="villes">
+                        <option value="Bruxelles">
+                        <option value="Lyon">
+                        <option value="Marseille">
+                        <option value="Paris">
+                    </datalist>
+                    <input id="date" type="date">
+                    <button id="search" type="button">Search</button>
+                    
+                </div>
+                <div class="result">
+                    <div id="home-search">
+                        <img id="train" src='./images/train.png' />
+                        <p>It's time to book your future trip.</p>
+                    </div>
+                    <div id="no-result">
+                        <img id="notfound" src="./images/notfound.png" />
+                        <p>No trip found.</p>
+                    </div>
+                    <div id="searched-results">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "tickethack-frontend",
+  "version": "1.0.0",
+  "main": "home.js",
+  "repository": "https://github.com/Clairemgt/tickethack-frontend.git",
+  "author": "Claire <claire.maugueret@gmail.com>",
+  "license": "MIT",
+  "private": true
+}

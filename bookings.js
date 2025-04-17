@@ -1,0 +1,43 @@
+//COMMANDE FETCH PAGE BOOKING
+window.addEventListener("load", function () {
+    document.querySelector('#no-bookings').style.display = "block";
+    document.querySelector('#bookings-found').style.display = "none";
+
+    fetch('https://tickethack-backend-ebon.vercel.app/bookings')
+        .then(reponse => reponse.json())
+        .then(data => {
+            if (data.result) {
+                document.querySelector('#no-bookings').style.display = "none";
+                document.querySelector('#bookings-found').style.display = "block";
+                
+               for (let i = 0; i < data.myBooking.length; i++) {
+                    const actualDate = new Date();
+                    const hoursDifference = Math.floor((new Date(data.myBooking[i].date) - actualDate) / 36e5);
+
+                    if (hoursDifference <= 0) {
+                        document.querySelector('#trips-list').innerHTML += `
+                        <div class="booked-trips">
+                        <p id="cities">${data.myBooking[i].departure} > ${data.myBooking[i].arrival}</p>
+                        <p id="time">${data.hours[i]}</p>
+                        <p id="price">${data.myBooking[i].price}€</p>
+                        <p id="departure">Previous travel</p> 
+                        </div>`
+                    } else {
+                        document.querySelector('#trips-list').innerHTML += `
+                        <div class="booked-trips">
+                        <p id="cities">${data.myBooking[i].departure} > ${data.myBooking[i].arrival}</p>
+                        <p>${data.hours[i]}</p>
+                        <p>${data.myBooking[i].price}€</p>
+                        <p id="departure">Departure in ${hoursDifference} hours</p> 
+                        </div>`
+                    }
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            document.querySelector('#no-bookings').style.display = "block";
+            document.querySelector('#bookings-found').style.display = "none";
+            document.querySelector('#no-result > p').innerHTML = "An error occurred."
+        })
+})

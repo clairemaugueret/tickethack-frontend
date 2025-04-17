@@ -1,0 +1,169 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Raleway", sans-serif;
+    font-style: normal;
+}
+
+a {
+    text-decoration: none;
+}
+
+#container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 5vh auto;
+    height: 99.9vh;
+}
+
+/*barre navigation haut de page*/
+#header {
+    grid-row-start: 1;
+    grid-row-end: 2;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+#cart-booking-links a {
+    padding: 13px;
+    color: black;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+h1 {
+    color: #479A85;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/*contenu principal de la page cart*/
+#cart-menu {
+    grid-row-start: 2;
+    grid-row-end: 3;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    height: 100%;
+    background-color: #EFF1F1;
+}
+
+
+#cart-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #FEFEFE;
+    text-align: center;
+    width: 800px;
+    max-height: 500px;
+    border-radius: 10px 10px 0 0;
+    overflow-y: auto;
+    padding: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 200px;
+}
+
+
+#cart-contenu h4 {
+    color: black;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px;
+}
+
+/*boite de résultats - affichage pas de résultat*/
+#no-cart {
+    text-align: center;
+    display: block;
+}
+
+
+/*boite de résultats - affichage des résultats trouvés*/
+#cart-found {
+    text-align: center;
+    display: none;
+}
+
+#trips-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.booked-trips {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    color: #6C6564;
+    background-color: #F5EEEE;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 5px;
+    width: 700px;
+}
+
+.booked-trips p {
+    padding: 13px;
+    width: 150px;
+}
+
+#cities {
+    text-align: left;
+}
+
+.delete {
+    background-color: #479A85;
+    border-radius: 5px;
+    margin: 10px;
+    border: none;
+    padding: 3px 3px 5px 3px;
+}
+
+.delete span {
+    color: white;
+    padding: 5px;
+}
+
+
+/* TOTAL */
+#totalPurchase {
+    background-color: rgb(12, 0, 65);
+    border-radius: 0 0 10px 10px;
+    width: 800px;
+    margin: 0 auto;
+    font-size: 13px;
+    padding: 10px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+
+#purchaseButton {
+    border: none;
+    background-color: #479A85;
+    color: #FEFEFE;
+    font-size: 13px;
+    border-radius: 5px;
+    padding: 5px 15px;
+    margin-right: 30px;
+}
+
+.totalLine {
+    color: white;
+    font-weight: 500;
+    margin-left: 30px;
+}
+
+
