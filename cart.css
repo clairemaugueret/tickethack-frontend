@@ -81,7 +81,7 @@ h1 {
 /*boite de résultats - affichage pas de résultat*/
 #no-cart {
     text-align: center;
-    display: block;
+    display: none;
 }
 
 

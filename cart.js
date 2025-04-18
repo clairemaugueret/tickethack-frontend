@@ -1,9 +1,5 @@
 //COMMANDE FETCH PAGE CART
 window.addEventListener("load", function () {
-  document.querySelector("#totalPurchase").style.display = "none";
-  document.querySelector("#cart-found").style.display = "none";
-  document.querySelector("#no-cart").style.display = "block";
-
   fetch("https://tickethack-backend-ebon.vercel.app/cart")
     .then((response) => response.json())
     .then((data) => {
@@ -25,6 +21,10 @@ window.addEventListener("load", function () {
         }
         document.querySelector("#total").textContent = total + "€";
         deleteTrip();
+      } else {
+        document.querySelector("#totalPurchase").style.display = "none";
+        document.querySelector("#cart-found").style.display = "none";
+        document.querySelector("#no-cart").style.display = "block";
       }
     })
     .catch((error) => {

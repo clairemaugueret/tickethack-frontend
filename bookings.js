@@ -1,8 +1,5 @@
 //COMMANDE FETCH PAGE BOOKING
 window.addEventListener("load", function () {
-    document.querySelector('#no-bookings').style.display = "block";
-    document.querySelector('#bookings-found').style.display = "none";
-
     fetch('https://tickethack-backend-ebon.vercel.app/bookings')
         .then(reponse => reponse.json())
         .then(data => {
@@ -32,6 +29,9 @@ window.addEventListener("load", function () {
                         </div>`
                     }
                 }
+            } else {
+                document.querySelector('#no-bookings').style.display = "block";
+                document.querySelector('#bookings-found').style.display = "none";
             }
         })
         .catch(error => {
