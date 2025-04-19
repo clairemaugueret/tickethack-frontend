@@ -6,6 +6,7 @@ window.addEventListener("load", function () {
     .then((response) => response.json())
     .then((data) => {
       if (data.result) {
+        document.querySelector('#cart-contenu').style.display = "flex";
         document.querySelector("#no-cart").style.display = "none";
         document.querySelector("#cart-found").style.display = "block";
         document.querySelector("#totalPurchase").style.display = "flex";
@@ -24,6 +25,7 @@ window.addEventListener("load", function () {
         document.querySelector("#total").textContent = total + "€";
         deleteTrip();
       } else {
+        document.querySelector('#cart-contenu').style.display = "flex";
         document.querySelector("#totalPurchase").style.display = "none";
         document.querySelector("#cart-found").style.display = "none";
         document.querySelector("#no-cart").style.display = "block";
@@ -31,6 +33,7 @@ window.addEventListener("load", function () {
     })
     .catch((error) => {
       console.error("Erreur:", error);
+      document.querySelector('#cart-contenu').style.display = "flex";
       document.querySelector("#totalPurchase").style.display = "none";
       document.querySelector("#cart-found").style.display = "none";
       document.querySelector("#no-cart").style.display = "block";
@@ -40,16 +43,20 @@ window.addEventListener("load", function () {
 
 //DELETE DES TRIPS POUR RETIRER DU CART
 function deleteTrip() {
+  let total = Number(document.querySelector("#total").textContent.substring(0, 3));
+
   for (let i = 0; i < document.querySelectorAll(".delete").length; i++) {
     document
       .querySelectorAll(".delete")
       [i].addEventListener("click", function () {
         const boutonId = this.id;
-        console.log(boutonId);
+
         fetch(`https://tickethack-backend-ebon.vercel.app/cart/${boutonId}`, { method: "DELETE" })
           .then((response) => response.json())
           .then((data) => {
             if (data.result) {
+              total -= Number(this.parentNode.querySelector("#price").textContent.substring(0, 3));
+              document.querySelector("#total").textContent = total + "€";
               this.parentNode.remove();
             }
           });

@@ -4,6 +4,7 @@ window.addEventListener("load", function () {
         .then(reponse => reponse.json())
         .then(data => {
             if (data.result) {
+                document.querySelector('#bookings-contenu').style.display = "flex";
                 document.querySelector('#no-bookings').style.display = "none";
                 document.querySelector('#bookings-found').style.display = "block";
                 
@@ -30,14 +31,16 @@ window.addEventListener("load", function () {
                     }
                 }
             } else {
-                document.querySelector('#no-bookings').style.display = "block";
+                document.querySelector('#bookings-contenu').style.display = "flex";
                 document.querySelector('#bookings-found').style.display = "none";
+                document.querySelector('#no-bookings').style.display = "block";
             }
         })
         .catch(error => {
             console.error('Erreur:', error);
-            document.querySelector('#no-bookings').style.display = "block";
+            document.querySelector('#bookings-contenu').style.display = "flex";
             document.querySelector('#bookings-found').style.display = "none";
+            document.querySelector('#no-bookings').style.display = "block";            
             document.querySelector('#no-result > p').innerHTML = "An error occurred."
         })
 })
