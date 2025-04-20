@@ -14,9 +14,9 @@ window.addEventListener("load", function () {
                for (let i = 0; i < data.myBooking.length; i++) {
                     const actualDate = new Date();
                     const hoursDifference = Math.floor((new Date(data.myBooking[i].date) - actualDate) / 36e5);
-                    const dateFormatted = new Date(data.myBooking[i].date).toLocaleDateString('fr-FR', {
+                    const dateFormatted = new Date(data.myBooking[i].date).toLocaleDateString('en-GB', {
                         year: 'numeric',
-                        month: '2-digit',
+                        month: 'short',
                         day: '2-digit'})
 
                     if (hoursDifference <= 0) {

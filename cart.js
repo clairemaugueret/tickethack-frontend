@@ -5,18 +5,25 @@ window.addEventListener("load", function () {
   fetch("https://tickethack-backend-ebon.vercel.app/cart")
     .then((response) => response.json())
     .then((data) => {
+      document.querySelector('#cart-contenu').style.display = "flex";
+
       if (data.result) {
-        document.querySelector('#cart-contenu').style.display = "flex";
         document.querySelector("#no-cart").style.display = "none";
         document.querySelector("#cart-found").style.display = "block";
         document.querySelector("#totalPurchase").style.display = "flex";
 
-        let total = 0;
+
+         let total = 0;
         for (let i = 0; i < data.myCart.length; i++) {
+          const dateFormatted = new Date(data.myCart[i].date).toLocaleDateString('en-GB', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit'})
+            
           document.querySelector("#trips-list").innerHTML += `
             <div class="booked-trips">
                 <p id="cities">${data.myCart[i].departure} > ${data.myCart[i].arrival}</p>
-                <p id="time">${data.hours[i]}</p>
+                <p id="time">${dateFormatted} – ${data.hours[i]}</p>
                 <p id="price">${data.myCart[i].price}€</p>
                 <button class="delete" type="button" id="${data.myCart[i]._id}"><span>✖</span></button>
             </div>`;
@@ -25,7 +32,6 @@ window.addEventListener("load", function () {
         document.querySelector("#total").textContent = total + "€";
         deleteTrip();
       } else {
-        document.querySelector('#cart-contenu').style.display = "flex";
         document.querySelector("#totalPurchase").style.display = "none";
         document.querySelector("#cart-found").style.display = "none";
         document.querySelector("#no-cart").style.display = "block";
