@@ -24,6 +24,8 @@ document.querySelector('#search').addEventListener('click',
             if (data.result) {
                 document.querySelector('#home-search').style.display = "none";
                 document.querySelector('#searched-results').style.display = "block";
+                console.log(data.trips)
+                console.log(data.hours)
 
                 for (let i = 0; i < data.trips.length; i++) {
                     document.querySelector('#searched-results').innerHTML += `

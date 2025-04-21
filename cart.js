@@ -49,22 +49,27 @@ window.addEventListener("load", function () {
 
 //DELETE DES TRIPS POUR RETIRER DU CART
 function deleteTrip() {
-  let total = Number(document.querySelector("#total").textContent.substring(0, 3));
 
   for (let i = 0; i < document.querySelectorAll(".delete").length; i++) {
-    document
-      .querySelectorAll(".delete")
-      [i].addEventListener("click", function () {
+    document.querySelectorAll(".delete")[i].addEventListener("click", function () {
         const boutonId = this.id;
 
-        fetch(`https://tickethack-backend-ebon.vercel.app/cart/${boutonId}`, { method: "DELETE" })
+        fetch(`https://tickethack-backend-ebon.vercel.app/${boutonId}`, { method: "DELETE" })
           .then((response) => response.json())
           .then((data) => {
             if (data.result) {
-              total -= Number(this.parentNode.querySelector("#price").textContent.substring(0, 3));
-              document.querySelector("#total").textContent = total + "€";
+
               this.parentNode.remove();
-            }
+              let total = 0;
+              data.myCart.forEach(trip => total += trip.price)
+              document.querySelector("#total").textContent = total + "€";
+              
+              if (total === 0) {
+                document.querySelector("#totalPurchase").style.display = "none";
+                document.querySelector("#cart-found").style.display = "none";
+                document.querySelector("#no-cart").style.display = "block";
+              }
+            }      
           });
       });
   }
@@ -77,7 +82,7 @@ document.querySelector("#purchaseButton").addEventListener("click", function () 
   for (let i = 0; i < deleteBtns.length; i++) {
     const boutonId = deleteBtns[i].id;
 
-    fetch(`https://tickethack-backend-ebon.vercel.app/bookings/${boutonId}`, { method: "POST" })
+    fetch(`https://tickethack-backend-ebon.vercel.app/${boutonId}`, { method: "POST" })
       .then((response) => response.json())
       .then((data) => {
         if (data.result) {

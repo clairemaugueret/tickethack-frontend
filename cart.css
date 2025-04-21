@@ -111,7 +111,7 @@ h1 {
 
 .booked-trips p {
   padding: 13px;
-  max-width: 150px;
+  width: 150px;
 }
 
 #cities {

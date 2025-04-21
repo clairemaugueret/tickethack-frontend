@@ -8,9 +8,7 @@ window.addEventListener("load", function () {
             if (data.result) {
                 document.querySelector('#no-bookings').style.display = "none";
                 document.querySelector('#bookings-found').style.display = "block";
-
-                data.myBooking.sort((a, b) => new Date(a.date) - new Date(b.date));
-                
+              
                for (let i = 0; i < data.myBooking.length; i++) {
                     const actualDate = new Date();
                     const hoursDifference = Math.floor((new Date(data.myBooking[i].date) - actualDate) / 36e5);
