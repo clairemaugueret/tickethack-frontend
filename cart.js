@@ -54,7 +54,7 @@ function deleteTrip() {
     document.querySelectorAll(".delete")[i].addEventListener("click", function () {
         const boutonId = this.id;
 
-        fetch(`https://tickethack-backend-ebon.vercel.app/${boutonId}`, { method: "DELETE" })
+        fetch(`https://tickethack-backend-ebon.vercel.app/cart/${boutonId}`, { method: "DELETE" })
           .then((response) => response.json())
           .then((data) => {
             if (data.result) {
@@ -75,14 +75,15 @@ function deleteTrip() {
   }
 }
 
-//CLICK BOUTON RECHERCHE
+
+//CLICK BOUTON PURCHASE
 document.querySelector("#purchaseButton").addEventListener("click", function () {
   const deleteBtns = document.querySelectorAll(".delete");
 
   for (let i = 0; i < deleteBtns.length; i++) {
     const boutonId = deleteBtns[i].id;
 
-    fetch(`https://tickethack-backend-ebon.vercel.app/${boutonId}`, { method: "POST" })
+    fetch(`https://tickethack-backend-ebon.vercel.app/bookings/${boutonId}`, { method: "POST" })
       .then((response) => response.json())
       .then((data) => {
         if (data.result) {
