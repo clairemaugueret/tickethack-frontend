@@ -78,19 +78,13 @@ function deleteTrip() {
 
 //CLICK BOUTON PURCHASE
 document.querySelector("#purchaseButton").addEventListener("click", function () {
-  const deleteBtns = document.querySelectorAll(".delete");
+  const deleteBtns = [...document.querySelectorAll(".delete")];
 
-  for (let i = 0; i < deleteBtns.length; i++) {
-    const boutonId = deleteBtns[i].id;
-
-    fetch(`https://tickethack-backend-ebon.vercel.app/bookings/${boutonId}`, { method: "POST" })
+  // Leave the page only once every purchase is saved, or bookings may show up incomplete
+  const purchases = deleteBtns.map((button) =>
+    fetch(`https://tickethack-backend-ebon.vercel.app/bookings/${button.id}`, { method: "POST" })
       .then((response) => response.json())
-      .then((data) => {
-        if (data.result) {
-          document.querySelectorAll(".delete")[i].parentNode.remove();
-        }
-      });
-  }
+  );
 
-  window.open('./bookings.html', '_self');
+  Promise.allSettled(purchases).then(() => window.open('./bookings.html', '_self'));
 });

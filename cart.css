@@ -161,3 +161,14 @@ h1 {
   font-weight: 500;
   margin-left: 30px;
 }
+
+/* Author credit, bottom right on every page */
+.copyright {
+    position: fixed;
+    bottom: 16px;
+    right: 20px;
+    font-size: 0.7rem;
+    color: rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.05em;
+    z-index: 50;
+}

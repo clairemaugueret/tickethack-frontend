@@ -221,3 +221,14 @@ input:is(:autofill) {
     font-size: 11px;
     border-radius: 5px;
 }
+
+/* Author credit, bottom right on every page */
+.copyright {
+    position: fixed;
+    bottom: 16px;
+    right: 20px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.05em;
+    z-index: 50;
+}

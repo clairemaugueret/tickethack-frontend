@@ -1,5 +1,9 @@
 //DATE DU JOUR PAR DEFAUT DANS L'INPUT DATE
-document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+// Local date, not toISOString(): that one is UTC and gives yesterday after midnight
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+document.getElementById('date').value = today;
+document.getElementById('date').min = today;
 
 //RECHERCHE DES TRIPS - PAGE ACCUEIL
 document.querySelector('#search').addEventListener('click',
@@ -16,7 +20,6 @@ document.querySelector('#search').addEventListener('click',
                 departure: document.querySelector('#departure').value,
                 arrival: document.querySelector('#arrival').value,
                 date: document.querySelector('#date').value,
-                actualDate: new Date(),            
             })
         })
         .then(reponse => reponse.json())
@@ -31,11 +34,11 @@ document.querySelector('#search').addEventListener('click',
                         <p>${data.trips[i].departure} > ${data.trips[i].arrival}</p>
                         <p>${data.hours[i]}</p>
                         <p>${data.trips[i].price}€</p>
-                        <button class="book" type="button" id="${data.trips[i]._id}">Book</button>
+                        <button class="book" type="button" data-schedule-id="${data.trips[i].scheduleId}">Book</button>
                         </div>`
                 }
             
-            bookTrip();
+            bookTrip(document.querySelector('#date').value);
 
             } else {
                 document.querySelector('#home-search').style.display = "none";
@@ -53,21 +56,22 @@ document.querySelector('#search').addEventListener('click',
 
 
 //BOOK DES TRIPS POUR AJOUT DANS CART
-function bookTrip () {
+function bookTrip (date) {
     const bookBtns = document.querySelectorAll('.book')
 
     for (let i = 0; i < bookBtns.length; i++) {
             bookBtns[i].addEventListener('click', function () {
-            const btnId = this.id;
-
-            fetch(`https://tickethack-backend-ebon.vercel.app/cart/${btnId}`, {
+            fetch('https://tickethack-backend-ebon.vercel.app/cart', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json'},
+                body: JSON.stringify({ scheduleId: this.dataset.scheduleId, date }),
             })
             .then(reponse => reponse.json())
             .then(data => {
-                if (data) {
+                if (data.result) {
                     window.open('./cart.html','_self')
+                } else {
+                    alert(data.error)
                 }
             })
         })
